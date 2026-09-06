@@ -1,0 +1,45 @@
+service: trello
+version: 1
+
+
+boards:
+
+    life:
+        name: "Life"
+        purpose: "Personal tasks"
+        id: "69a440c830ee5ba7ad593365"
+
+    command_deck:
+        name: "Sigismund Command Deck"
+        id: "6a9d6e15b9cc9fc777172af3"
+        purpose: "Main task management"
+        lists:
+            incoming_orders:
+                name: "Incoming Orders"
+                id: null
+            active_campaigns:
+                name: "Active Campaigns"
+                id: null
+            completed_campaigns:
+                name: "Completed Campaigns"
+                id: null
+            archive:
+                name: "Archive"
+                id: null
+            
+    main_trello_board:
+        name: "Main Trello Board"
+        purpose: "Default System"
+        id: "699d49157df50b204b28d98a"
+        lists:
+            today:
+                name: "Today"
+                id: null
+            this_week:
+                name: "This Week"
+                id: null
+            end_of_month:
+                name: "End of Month"
+                id: null
+            
+        
