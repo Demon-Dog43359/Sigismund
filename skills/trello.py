@@ -23,8 +23,30 @@ def get_boards():
     
     return response.json()
 
+
+def get_lists(board_id):
+    url = f"{BASE_URL}/boards/{board_id}/lists"
+
+    params = {
+        'key':api_key,
+        'token':api_token
+    }
+
+    response = requests.get(url, params=params)
+
+    response.raise_for_status()
+
+    return response.json()
+
 if __name__ == "__main__":
     boards = get_boards()
 
     for board in boards:
         print(board['name'], '-', board['id'])
+
+    board_id = input("Enter the board ID to check for: ")
+
+    lists = get_lists(board_id)
+
+    for trello_list in lists:
+        print(trello_list['name'])
