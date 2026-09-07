@@ -5,12 +5,15 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-def load_config():
-    config_path = BASE_DIR / "config" / "sigismund.yaml"
 
-    with open(config_path, "r") as file:   # we use with block so that we do not have to remember to close the file, it automatically closes when the block is exited
-        return yaml.safe_load(file)     # sale_load() returns the config file as a python dictionary
+def load_yaml(filename):
+    config_path = BASE_DIR / "config" / filename
+    
+    with open(config_path, 'r') as file:
+        return yaml.safe_load(file)
+
 
 if __name__ == "__main__":
-    config = load_config()
-    print(config)    
+    sigismund = load_yaml("sigismund.yaml")
+    trello = load_yaml('trello.yaml')
+    print(trello['boards'].keys())    

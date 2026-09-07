@@ -1,6 +1,9 @@
 import os 
 import requests
 from dotenv import load_dotenv
+from brain.config_loader import load_yaml
+
+
 
 load_dotenv()
 
@@ -39,14 +42,11 @@ def get_lists(board_id):
     return response.json()
 
 if __name__ == "__main__":
-    boards = get_boards()
 
-    for board in boards:
-        print(board['name'], '-', board['id'])
-
-    board_id = input("Enter the board ID to check for: ")
-
+    trello = load_yaml('trello.yaml')
+    board_id = trello['boards']['command_deck']['id']    
+    
     lists = get_lists(board_id)
 
     for trello_list in lists:
-        print(trello_list['name'])
+        print(trello_list['name'], '-', trello_list['id'])
