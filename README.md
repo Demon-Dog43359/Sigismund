@@ -8,8 +8,9 @@ The AI is here to manage my tasks for me and to reduce a lot of steps in between
 I plan on allowing this AI access to all my personal stuff as well so that it can manage my devices for me as well as my tasks.
 
 ## In Progress
-- Trello - Adding cards to the lists
+- Trello - design choices that need to be used so that Butler and Code can be separated
 
 ## Things completed so far
 - Sigismund can access data from Trello Boards. - 28/10/2026
 - Sigismund is now capable of modifying it's own state files. - 14/12/2026
+- Sigismund is now capable of creating and moving cards between lists on the Command Deck board - 14/12/2026
