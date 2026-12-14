@@ -2,7 +2,7 @@ import os
 import requests
 from dotenv import load_dotenv
 from brain.config_loader import load_yaml
-
+from brain.config_writer import save_yaml
 
 
 load_dotenv()
@@ -55,21 +55,29 @@ def get_lists(board_id):
 	response.raise_for_status()
 
 	return response.json()
-    	
-    	
 
+def sync_trello_state():
+    """Compares the fetched boards & lists to existing ones, then updates if necessary"""
+    config = load_yaml("trello.yaml")
+    boards = get_boards()
+    for board in boards:
+        if board["name"]==config["boards"]["command_deck"]["name"]:
+            if config['boards']['command_deck']['id'] is None:
+                config["boards"]["command_deck"]["id"] = board["id"]
+
+    command_deck_id = config['boards']['command_deck']['id']
+    trello_lists = get_lists(command_deck_id)
+    configured_lists = config['boards']['command_deck']['lists']
+
+    for trello_list in trello_lists:
+        for key, configured_list in configured_lists.items():
+            if trello_list['name'] == configured_list['name']:
+                if configured_list['id'] is None:
+                    configured_list['id'] = trello_list['id']
+
+    save_yaml(config, "trello.yaml")
 if __name__ == "__main__":
 
-	trello = load_yaml('trello.yaml')
-	boards = get_boards()
-	print()
-	print("===Board Details===") 	
-	for trello_board in boards:
-		print(trello_board['name'], '-',  trello_board['id'])
-	
-	board_id = trello['boards']['command_deck']['id']    
-	lists = get_lists(board_id)
-	print()
-	print("===List details of Command Deck Board===")
-	for trello_list in lists:
-		print(trello_list['name'], '-', trello_list['id'])
+    sync_trello_state()
+    print("Updated trello.yaml")
+
