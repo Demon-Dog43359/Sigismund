@@ -56,6 +56,43 @@ def get_lists(board_id):
 
 	return response.json()
 
+def get_cards(list_id):
+    """Takes the list_id as the input and returns all the cards sitting inside the current list
+
+    Args:
+        list_id(str): Cards will be taken from this list
+
+    Returns:
+        list: Parse JSON response containing cards"""
+
+    url = f"{BASE_URL}/lists/{list_id}/cards"
+    params = {
+        'key':api_key,
+        'token':api_token
+    }
+
+    response = requests.get(url, params=params)
+    response.raise_for_status()
+    return response.json()
+
+def get_card(card_id):
+    """Takes the card_id as an argument and returns the JSON object containing all the data related to the card.
+
+    Args:
+        card_id(str): Card Id to be searched for
+
+    Returns:
+        dict: card details"""
+
+    url = f"{BASE_URL}/cards/{card_id}"
+    params = {
+        'key':api_key,
+        'token':api_token
+    }
+
+    response = requests.get(url, params=params)
+    response.raise_for_status()
+    return response.json()
 def sync_trello_state():
     """Compares the fetched boards & lists to existing ones, then updates if necessary"""
     config = load_yaml("trello.yaml")
@@ -125,6 +162,16 @@ def move_card(card_id, destination_list_id):
     return response.json()
 
 if __name__ == "__main__":
+    config = load_yaml("trello.yaml")
+    incoming_orders_id = config['boards']['command_deck']['lists']['incoming_orders']['id']
+    cards = get_cards(incoming_orders_id)
 
-    move_card('6b1fbdf5056eb8d141eea2e1', '6a9d6e396cb75f114838976a')
-    print("API card moved successfully")
+    print("===Cards in Incoming Orders===")
+    for card in cards:
+        print(card['name'], '-', card['id'])
+
+    specific_card = get_card('6b1fbdf5056eb8d141eea2e1')
+    print('===Card Details===')
+    print(card['url'])
+    print(card['name'])
+    print(card['desc'])
