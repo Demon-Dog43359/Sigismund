@@ -76,8 +76,55 @@ def sync_trello_state():
                     configured_list['id'] = trello_list['id']
 
     save_yaml(config, "trello.yaml")
+
+
+
+def create_card(list_id, name, description=""):
+    """Creates a card based on the list id and name provided, description should remain empty for now
+
+    Args:
+        list_id(str): Trello List ID where the card will be inserted
+        name(str): Card title
+        description(str): optional description for each card
+
+    Returns:
+        dict: created card data """
+
+    url = f"{BASE_URL}/cards"
+    params = {
+        "key":api_key,
+        "token": api_token,
+        "idList": list_id,
+        "name": name,
+        "desc": description
+    }
+
+    response = requests.post(url, params=params)
+    response.raise_for_status()
+    return response.json()
+
+def move_card(card_id, destination_list_id):
+    """Moves an already existing card to a different list, based on the ids given.
+
+    Args:
+        card_id(str): ID of the card to be moved
+        destination_list_id(str): ID of the destination list
+
+    Returns:
+        dict: updated card data"""
+
+    url = f"{BASE_URL}/cards/{card_id}"
+    params = {
+        "key":api_key,
+        "token":api_token,
+        "idList":destination_list_id
+    }
+
+    response = requests.put(url, params=params)
+    response.raise_for_status()
+    return response.json()
+
 if __name__ == "__main__":
 
-    sync_trello_state()
-    print("Updated trello.yaml")
-
+    move_card('6b1fbdf5056eb8d141eea2e1', '6a9d6e396cb75f114838976a')
+    print("API card moved successfully")
