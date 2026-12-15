@@ -161,6 +161,32 @@ def move_card(card_id, destination_list_id):
     response.raise_for_status()
     return response.json()
 
+def update_card(card_id, name=None, description=None):
+    """Takes the card_id, optional name and optional description that needs to be updated or changed in a card
+
+    Args:
+        card_id(str): Card ID of the card to be updated
+        name(str): New title that must be put on the card
+        description(str): New description of the card
+
+    Returns:
+        dict: updated card information"""
+
+    url = f"{BASE_URL}/cards/{card_id}"
+
+    params = {
+        "key":api_key,
+        "token":api_token,
+    }
+
+    if name is not None:
+        params['name'] = name
+    if description is not None:
+        params['desc'] = description
+
+    response = requests.put(url, params=params)
+    response.raise_for_status()
+    return response.json()
 if __name__ == "__main__":
     config = load_yaml("trello.yaml")
     incoming_orders_id = config['boards']['command_deck']['lists']['incoming_orders']['id']
@@ -170,8 +196,4 @@ if __name__ == "__main__":
     for card in cards:
         print(card['name'], '-', card['id'])
 
-    specific_card = get_card('6b1fbdf5056eb8d141eea2e1')
-    print('===Card Details===')
-    print(card['url'])
-    print(card['name'])
-    print(card['desc'])
+    update_card('6b1fbd2e666e6c9f80afbdfa', 'Card Update test', 'Updated desc')
