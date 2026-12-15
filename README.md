@@ -8,7 +8,7 @@ The AI is here to manage my tasks for me and to reduce a lot of steps in between
 I plan on allowing this AI access to all my personal stuff as well so that it can manage my devices for me as well as my tasks.
 
 ## In Progress
-- Trello - refining underlying architecture so that NLP works in the future
+- Trello - working on layer above the skill layer that can process intent from conversation like input
 
 ## Things completed so far
 - can access data from Trello Boards. - 28/10/2026
@@ -16,3 +16,4 @@ I plan on allowing this AI access to all my personal stuff as well so that it ca
 - is now capable of creating and moving cards between lists on the Command Deck board - 14/12/2026
 - is capable of reading the cards in a list - 14/12/2026
 - can read details about one single card - 14/12/2026
+- can update details of one card - 15/12/2026
