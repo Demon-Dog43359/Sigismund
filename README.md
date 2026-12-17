@@ -19,3 +19,4 @@ I plan on allowing this AI access to all my personal stuff as well so that it ca
 - can update details of one card - 15/12/2026
 - task_manager layer works and sees how to create tasks as cards - 15/12/2026
 - conversation layer started, can take basic task and description as input from user and convert data to final card and add it - 15/12/2026
+- conversation layer finished, can now do CRUD cycle on the tasks taken as user input from CLI - 17/12/2026
