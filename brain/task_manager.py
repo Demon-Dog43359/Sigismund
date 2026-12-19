@@ -41,7 +41,7 @@ def update_task(curr_title, new_title=None, new_description=None):
     updated_task = None
     tasks = get_tasks()
     for task in tasks:
-        if curr_title.lower() in task['name'].lower():
+        if curr_title.casefold() in task['name'].casefold():
             updated_task = update_card(task['id'], new_title, new_description)
             break
     return updated_task
@@ -52,7 +52,7 @@ def archive_task(curr_title):
     archived_task = None
     tasks = get_tasks()
     for task in tasks:
-        if task['name']==curr_title:
+        if task['name'].casefold()==curr_title.casefold():
             archived_task = move_card(task['id'], get_archive_id())
             break
     return archived_task
