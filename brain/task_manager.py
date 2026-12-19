@@ -41,7 +41,7 @@ def update_task(curr_title, new_title=None, new_description=None):
     updated_task = None
     tasks = get_tasks()
     for task in tasks:
-        if task['name'] == curr_title:
+        if curr_title.lower() in task['name'].lower():
             updated_task = update_card(task['id'], new_title, new_description)
             break
     return updated_task
