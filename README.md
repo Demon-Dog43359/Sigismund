@@ -8,7 +8,8 @@ The AI is here to manage my tasks for me and to reduce a lot of steps in between
 I plan on allowing this AI access to all my personal stuff as well so that it can manage my devices for me as well as my tasks.
 
 ## In Progress
-- Trello - Working on adding voice commands on the model
+- Trello - refinement of voice analysis and general refinement
+
 ## Things completed so far
 - can access data from Trello Boards. - 28/10/2026
 - is now capable of modifying it's own state files. - 14/12/2026
@@ -22,3 +23,4 @@ I plan on allowing this AI access to all my personal stuff as well so that it ca
 - LLM layer started, bypasses conversation layer to directly use TaskDraft as the template for sending data directly to task_manager.py - 17/12/2026
 - First working model of LLM works, still needs a lot of refining on intent detection, but it's a base model that works and is good enough for now - 19/12/2026
 - LLM now has complete CRUD cycle, capable of detecting intent, still needs a lot of refinement, but it works for now - 19/12/2026
+- added voice analysis using faster-whisper, Sigismund is now capable of analyzing voice input - 19/12/2026

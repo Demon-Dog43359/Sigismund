@@ -1,6 +1,8 @@
 from llm.client import ask_llm
 from conversation.task_draft import TaskDraft
 from brain.task_manager import create_task, update_task, get_tasks, archive_task
+from voice.transcriber import transcribe
+
 import json
 
 def analyze_task(user_input):
@@ -58,8 +60,10 @@ For archive:
      - mark as finished
      - close
      - move to completed
-
-
+For archive actions:
+- Extract only the task name into "title".
+- Remove command words like:
+  archive, complete, finish, done, close, mark as complete.
 Use null for unused fields
 """
     response = ask_llm(prompt)
@@ -80,7 +84,8 @@ def task_completed():
 
 
 if __name__ == "__main__":
-    draft = analyze_task(input("> "))
+    text = transcribe('test_audio.wav')
+    draft = analyze_task(text)
     draft.show()
     if draft.action == 'create':
         create_task(draft.title, draft.description)
