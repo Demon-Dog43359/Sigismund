@@ -2,14 +2,26 @@ from skills.trello import *
 from brain.config_loader import load_yaml
 
 def get_incoming_orders_id():
-    """gets the incoming_orders list id that must be used in other functions"""
+    """Gets the incoming_orders list id that must be used in other functions
+
+    Args:
+        N/A
+
+    Returns:
+        incoming_orders_id(str): id of the list in a form of string"""
 
     config = load_yaml("trello.yaml")
     incoming_orders_id = config['boards']['command_deck']['lists']['incoming_orders']['id']
     return incoming_orders_id
 
 def get_archive_id():
-    """gets the archive list id that must be used in other functions"""
+    """Gets the archive list id that must be used in other functions
+
+    Args:
+        N/A
+
+    Returns:
+        archive_id(str): id of the list in form of string"""
 
     config = load_yaml('trello.yaml')
     archive_id = config['boards']['command_deck']['lists']['archive']['id']
@@ -30,13 +42,27 @@ def create_task(title, description=None):
     return card
 
 def get_tasks():
-    """gets all the tasks in the active orders list and prints them out"""
+    """Gets all the tasks in the active orders list and prints them out
+
+    Args:
+        N/A
+
+    Returns:
+        tasks(list): returns a list of all the cards"""
 
     tasks = get_cards(get_incoming_orders_id())
     return tasks
 
 def update_task(curr_title, new_title=None, new_description=None):
-    """finds the task based on it's current title, then changes the title and desc, if necessary"""
+    """Finds the task based on it's current title, then changes the title and desc, if necessary
+
+    Args:
+        curr_title(str): current title of the card to be modified
+        new_title(str): new title that user wants the card to have
+        new_description(str): new desc that user wants the card to have
+
+    Returns:
+        updated_task(dict): updated card in dict format"""
 
     updated_task = None
     tasks = get_tasks()
@@ -47,7 +73,13 @@ def update_task(curr_title, new_title=None, new_description=None):
     return updated_task
 
 def archive_task(curr_title):
-    """based on the title of the card, moves it to archive list"""
+    """Based on the title of the card, moves it to archive list
+
+    Args:
+        curr_title(str): current title of the card to be archived
+
+    Returns:
+        archive_task(dict): data of archived card in dict format"""
 
     archived_task = None
     tasks = get_tasks()
@@ -56,7 +88,3 @@ def archive_task(curr_title):
             archived_task = move_card(task['id'], get_archive_id())
             break
     return archived_task
-
-if __name__ == "__main__":
-    archived_task = archive_task('testing task creation')
-    print("task archived: ", archived_task['name'])
