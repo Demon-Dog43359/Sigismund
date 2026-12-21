@@ -1,7 +1,6 @@
 from llm.client import ask_llm
 from conversation.task_draft import TaskDraft
 from brain.task_manager import create_task, update_task, get_tasks, archive_task
-from voice.transcriber import transcribe
 
 import json
 
@@ -32,7 +31,7 @@ The JSON must have exactly these fields:
     "description": null,
     "current_title": null,
     "new_title": null,
-    "new_description": null
+    "new_description": null,
     "list": "incoming_orders"
 }}
 
@@ -67,8 +66,10 @@ For archive actions:
 Use null for unused fields
 """
     response = ask_llm(prompt)
-    data = json.loads(response)
-
+    try:
+        data = json.loads(response)
+    except json.JSONDecodeError:
+        raise ValueError('Invalid JSON returned by LLM')
     draft = TaskDraft()
     draft.action = data['action']
     draft.title = data['title']
@@ -79,29 +80,3 @@ Use null for unused fields
     draft.list = data['list']
     return draft
 
-def task_completed():
-    print('Task Completed')
-
-
-if __name__ == "__main__":
-    text = transcribe('test_audio.wav')
-    draft = analyze_task(text)
-    draft.show()
-    if draft.action == 'create':
-        create_task(draft.title, draft.description)
-        task_completed()
-    elif draft.action == 'update':
-        print(f'title: {draft.current_title} \nnew-title: {draft.new_title} \nnew-description: {draft.new_description}')
-        update_task(draft.current_title, draft.new_title, draft.new_description)
-        task_completed()
-    elif draft.action == 'read':
-        tasks = get_tasks()
-        print('=== Active Tasks ===')
-        for task in tasks:
-            print(f'Title: {task["name"]} \nDescription: {task["desc"]} \n')
-        task_completed()
-    elif draft.action == 'archive':
-        archive_task(draft.title)
-        task_completed()
-    else:
-        print('Invalid action type, check response from AI API')

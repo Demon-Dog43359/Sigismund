@@ -11,11 +11,15 @@ class TaskDraft:
         self.new_description = None
 
     def is_complete(self):
-        return self.title is not None
+        return self.action is not None
 
     def show(self):
         return {
+            "Action": self.action,
             "Title": self.title,
             "Description": self.description,
-            "List": self.list
+            "List": self.list,
+            "Current Title": self.current_title,
+            "New Title": self.new_title,
+            "New Description": self.new_description
         }
